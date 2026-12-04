@@ -6,8 +6,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -15,3 +15,20 @@ jobs:
       # Unit tests plus the integration test against real Kafka and PostgreSQL (Testcontainers uses
       # the runner's Docker).
       - run: chmod +x mvnw && ./mvnw -B verify
+      # On failure, show each failing test (and a build error, if no test ran) as an annotation on
+      # the run page.
+      - name: Report failures
+        if: failure()
+        run: |
+          shopt -s nullglob
+          reports=(target/surefire-reports/*.txt)
+          if [ ${#reports[@]} -eq 0 ]; then
+            echo "::error::No test reports: the build failed before the tests ran"
+            exit 0
+          fi
+          for f in "${reports[@]}"; do
+            if grep -qE "FAILURE|ERROR" "$f"; then
+              summary=$(grep -E "<<< (FAILURE|ERROR)|Exception|Error:|expected" "$f" | head -8 | tr '\n' ' ' | cut -c1-900)
+              echo "::error title=$(basename "$f" .txt)::$summary"
+            fi
+          done
