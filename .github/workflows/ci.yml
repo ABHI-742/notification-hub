@@ -1,0 +1,17 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      # Unit tests plus the integration test against real Kafka and PostgreSQL (Testcontainers uses
+      # the runner's Docker).
+      - run: chmod +x mvnw && ./mvnw -B verify

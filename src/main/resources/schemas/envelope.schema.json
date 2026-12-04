@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ABHI-742/notification-hub/schemas/envelope.schema.json",
+  "title": "Event envelope",
+  "description": "What every producer writes to the payload column of its outbox_event table.",
+  "type": "object",
+  "required": ["eventId", "type", "version", "occurredAt", "source", "aggregateId", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "visit.created",
+        "visit.approved",
+        "visit.rejected",
+        "visit.expired",
+        "visit.completed",
+        "reservation.confirmed",
+        "reservation.checked_in"
+      ]
+    },
+    "version": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["visitormanagement", "flighbooker"] },
+    "aggregateId": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "requestId": { "type": ["string", "null"], "maxLength": 64 },
+    "data": { "type": "object" }
+  }
+}

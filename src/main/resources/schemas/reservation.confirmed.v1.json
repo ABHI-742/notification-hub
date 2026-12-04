@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reservation.confirmed v1",
+  "description": "A flight was booked. The passenger gets the itinerary PDF by email.",
+  "type": "object",
+  "required": ["reservationId", "bookingReference", "passengerEmail", "passengerFirstName", "flightNumber",
+    "airline", "departureCity", "arrivalCity", "departureDate"],
+  "additionalProperties": false,
+  "properties": {
+    "reservationId": { "type": "integer" },
+    "bookingReference": { "type": "string", "maxLength": 64 },
+    "passengerEmail": { "type": "string", "format": "email", "maxLength": 320 },
+    "passengerFirstName": { "type": "string", "maxLength": 255 },
+    "flightNumber": { "type": "string", "maxLength": 32 },
+    "airline": { "type": "string", "maxLength": 255 },
+    "departureCity": { "type": "string", "maxLength": 64 },
+    "arrivalCity": { "type": "string", "maxLength": 64 },
+    "departureDate": { "type": ["string", "null"], "format": "date" }
+  }
+}

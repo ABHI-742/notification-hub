@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visit.created v1",
+  "description": "A gatekeeper registered a visit; it waits for a resident of the flat to approve or reject it.",
+  "type": "object",
+  "required": ["visitId", "flatId", "flatNumber", "visitorName", "noOfPeople", "gatekeeperId"],
+  "additionalProperties": false,
+  "properties": {
+    "visitId": { "type": "integer" },
+    "flatId": { "type": "integer" },
+    "flatNumber": { "type": "string", "maxLength": 32 },
+    "visitorName": { "type": ["string", "null"], "maxLength": 255 },
+    "purpose": { "type": ["string", "null"], "maxLength": 255 },
+    "noOfPeople": { "type": ["integer", "null"], "minimum": 0 },
+    "gatekeeperId": { "type": "integer" }
+  }
+}

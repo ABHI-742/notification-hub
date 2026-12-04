@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visit.approved v1",
+  "description": "A resident approved a waiting visit to their flat.",
+  "type": "object",
+  "required": ["visitId", "flatId", "flatNumber", "gatekeeperId", "decidedBy"],
+  "additionalProperties": false,
+  "properties": {
+    "visitId": { "type": "integer" },
+    "flatId": { "type": "integer" },
+    "flatNumber": { "type": "string", "maxLength": 32 },
+    "visitorName": { "type": ["string", "null"], "maxLength": 255 },
+    "gatekeeperId": { "type": ["integer", "null"], "description": "Null for visits registered before gatekeepers were recorded" },
+    "decidedBy": { "type": "integer" }
+  }
+}

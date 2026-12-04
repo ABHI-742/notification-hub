@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visit.completed v1",
+  "description": "The visitor left. Recorded for audit; nobody is notified by default.",
+  "type": "object",
+  "required": ["visitId", "flatId", "flatNumber", "gatekeeperId"],
+  "additionalProperties": false,
+  "properties": {
+    "visitId": { "type": "integer" },
+    "flatId": { "type": "integer" },
+    "flatNumber": { "type": "string", "maxLength": 32 },
+    "gatekeeperId": { "type": "integer" }
+  }
+}

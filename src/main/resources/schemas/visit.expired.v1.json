@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visit.expired v1",
+  "description": "Nobody approved or rejected the visit in time, so it can no longer be approved.",
+  "type": "object",
+  "required": ["visitId", "flatId", "flatNumber"],
+  "additionalProperties": false,
+  "properties": {
+    "visitId": { "type": "integer" },
+    "flatId": { "type": "integer" },
+    "flatNumber": { "type": "string", "maxLength": 32 },
+    "visitorName": { "type": ["string", "null"], "maxLength": 255 },
+    "gatekeeperId": { "type": ["integer", "null"] }
+  }
+}

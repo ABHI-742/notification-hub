@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reservation.checked_in v1",
+  "description": "The passenger was checked in at the counter.",
+  "type": "object",
+  "required": ["reservationId", "passengerEmail", "passengerFirstName", "flightNumber"],
+  "additionalProperties": false,
+  "properties": {
+    "reservationId": { "type": "integer" },
+    "passengerEmail": { "type": "string", "format": "email", "maxLength": 320 },
+    "passengerFirstName": { "type": "string", "maxLength": 255 },
+    "flightNumber": { "type": "string", "maxLength": 32 },
+    "numberOfBags": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}
